@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cines Labake</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f2f2f2;
+      color: #222;
+      margin: 0;
+      padding: 20px;
+    }
+
+    header {
+      background-color: #1a1a2e;
+      color: white;
+      text-align: center;
+      padding: 30px 20px;
+      margin-bottom: 30px;
+      border-radius: 6px;
+    }
+
+    header h1 {
+      font-size: 2rem;
+      margin: 0 0 8px 0;
+    }
+
+    header p {
+      font-size: 1rem;
+      color: #ccc;
+      margin: 0;
+    }
+
+    main {
+      max-width: 750px;
+      margin: 0 auto;
+    }
+
+    section {
+      background: white;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      padding: 24px;
+      margin-bottom: 40px;
+    }
+
+    section h2 {
+      font-size: 1.3rem;
+      margin-top: 0;
+      margin-bottom: 20px;
+      color: #1a1a2e;
+      border-bottom: 2px solid #1a1a2e;
+      padding-bottom: 8px;
+    }
+
+    fieldset {
+      border: 1px solid #bbb;
+      border-radius: 4px;
+      padding: 16px;
+      margin-bottom: 20px;
+    }
+
+    legend {
+      font-weight: bold;
+      font-size: 0.95rem;
+      color: #1a1a2e;
+      padding: 0 6px;
+    }
+
+    .campo {
+      margin-bottom: 14px;
+    }
+
+    .fila-2 {
+      display: flex;
+      gap: 16px;
+    }
+
+    .fila-2 .campo {
+      flex: 1;
+    }
+
+    label {
+      display: block;
+      font-size: 0.9rem;
+      margin-bottom: 4px;
+      font-weight: bold;
+      color: #333;
+    }
+
+    label .req {
+      color: red;
+      margin-left: 2px;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    input[type="number"],
+    input[type="date"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid #aaa;
+      border-radius: 4px;
+      font-size: 0.9rem;
+      box-sizing: border-box;
+      background: #fff;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: 2px solid #1a1a2e;
+      border-color: #1a1a2e;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 80px;
+    }
+
+    .hint {
+      font-size: 0.78rem;
+      color: #777;
+      margin-top: 3px;
+      display: block;
+    }
+
+    .grupo-opciones {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .grupo-opciones label {
+      font-weight: normal;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.88rem;
+    }
+
+    .campo-checkbox {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .campo-checkbox input[type="checkbox"] {
+      margin-top: 2px;
+      width: auto;
+    }
+
+    .campo-checkbox label {
+      font-weight: normal;
+      font-size: 0.88rem;
+    }
+
+    .campo-checkbox label a {
+      color: #1a1a2e;
+    }
+
+    button[type="submit"] {
+      background-color: #1a1a2e;
+      color: white;
+      border: none;
+      padding: 10px 24px;
+      font-size: 0.95rem;
+      border-radius: 4px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    button[type="submit"]:hover {
+      background-color: #2d2d5a;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.8rem;
+      color: #888;
+      margin-top: 20px;
+    }
+
+    @media (max-width: 550px) {
+      .fila-2 { flex-direction: column; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>🎬 Cines Labake</h1>
+    <p>Tu comunidad de cinéfilos</p>
+  </header>
+
+  <main>
+
+    <!-- ══════════════════════════════════════
+         FORMULARIO DE REGISTRO
+    ══════════════════════════════════════════ -->
+    <section>
+      <h2>Crear una cuenta</h2>
+
+      <!--
+        IMPORTANTE: reemplazá la URL del action con tu endpoint real de Formspree.
+        Ejemplo: action="https://formspree.io/f/xabc1234"
+      -->
+      <form id="form-registro" action="https://formspree.io/f/mdavkdwd" method="POST" novalidate>
+
+        <!-- Datos personales -->
+        <fieldset>
+          <legend>Datos Personales</legend>
+
+          <div class="fila-2">
+            <div class="campo">
+              <label for="nombre">Nombre completo <span class="req">*</span></label>
+              <input
+                type="text"
+                id="nombre"
+                name="nombre"
+                required
+                minlength="2"
+                maxlength="80"
+                placeholder="Ej. Ana García"
+                autocomplete="name"
+              />
+            </div>
+
+            <div class="campo">
+              <label for="correo">Correo electrónico <span class="req">*</span></label>
+              <input
+                type="email"
+                id="correo"
+                name="correo"
+                required
+                placeholder="ana@ejemplo.com"
+                autocomplete="email"
+              />
+            </div>
+          </div>
+
+          <div class="fila-2">
+            <div class="campo">
+              <label for="edad">Edad <span class="req">*</span></label>
+              <input
+                type="number"
+                id="edad"
+                name="edad"
+                required
+                min="13"
+                max="120"
+                placeholder="Ej. 25"
+                autocomplete="off"
+              />
+              <span class="hint">Mínimo 13 años.</span>
+            </div>
+
+            <div class="campo">
+              <label for="fecha-nac">Fecha de nacimiento <span class="req">*</span></label>
+              <input
+                type="date"
+                id="fecha-nac"
+                name="fecha_nacimiento"
+                required
+                autocomplete="bday"
+              />
+            </div>
+          </div>
+
+          <div class="campo">
+            <label>Género</label>
+            <div class="grupo-opciones" role="radiogroup" aria-label="Género">
+              <label><input type="radio" name="genero" value="femenino" /> Femenino</label>
+              <label><input type="radio" name="genero" value="masculino" /> Masculino</label>
+              <label><input type="radio" name="genero" value="no-binario" /> No binario</label>
+              <label><input type="radio" name="genero" value="prefiero-no-decir" /> Prefiero no decir</label>
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- Datos de cuenta -->
+        <fieldset>
+          <legend>Datos de Cuenta</legend>
+
+          <div class="fila-2">
+            <div class="campo">
+              <label for="usuario">Nombre de usuario <span class="req">*</span></label>
+              <input
+                type="text"
+                id="usuario"
+                name="usuario"
+                required
+                minlength="5"
+                maxlength="12"
+                pattern="[a-zA-Z0-9]{5,12}"
+                placeholder="Ej. cinefilo99"
+                autocomplete="username"
+                aria-describedby="hint-usuario"
+              />
+              <span class="hint" id="hint-usuario">Entre 5 y 12 caracteres. Solo letras y números.</span>
+            </div>
+
+            <div class="campo">
+              <label for="password">Contraseña <span class="req">*</span></label>
+              <input
+                type="password"
+                id="password"
+                name="password"
+                required
+                minlength="8"
+                placeholder="Mínimo 8 caracteres"
+                autocomplete="new-password"
+                aria-describedby="hint-password"
+              />
+              <span class="hint" id="hint-password">Al menos 8 caracteres.</span>
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- Ubicación -->
+        <fieldset>
+          <legend>Ubicación</legend>
+
+          <div class="fila-2">
+            <div class="campo">
+              <label for="pais">País <span class="req">*</span></label>
+              <select id="pais" name="pais" required autocomplete="country-name">
+                <option value="" disabled selected>Seleccioná tu país</option>
+                <optgroup label="América del Sur">
+                  <option value="AR">Argentina</option>
+                  <option value="BO">Bolivia</option>
+                  <option value="BR">Brasil</option>
+                  <option value="CL">Chile</option>
+                  <option value="CO">Colombia</option>
+                  <option value="EC">Ecuador</option>
+                  <option value="PY">Paraguay</option>
+                  <option value="PE">Perú</option>
+                  <option value="UY">Uruguay</option>
+                  <option value="VE">Venezuela</option>
+                </optgroup>
+                <optgroup label="América del Norte / Central">
+                  <option value="MX">México</option>
+                  <option value="US">Estados Unidos</option>
+                  <option value="CA">Canadá</option>
+                </optgroup>
+                <optgroup label="Europa">
+                  <option value="ES">España</option>
+                  <option value="FR">Francia</option>
+                  <option value="IT">Italia</option>
+                  <option value="DE">Alemania</option>
+                </optgroup>
+                <option value="OTHER">Otro</option>
+              </select>
+            </div>
+
+            <div class="campo">
+              <label for="ciudad">Ciudad <span class="req">*</span></label>
+              <input
+                type="text"
+                id="ciudad"
+                name="ciudad"
+                required
+                list="lista-ciudades"
+                placeholder="Escribí tu ciudad"
+                autocomplete="address-level2"
+              />
+              <datalist id="lista-ciudades">
+                <option value="Buenos Aires">
+                <option value="Córdoba">
+                <option value="Rosario">
+                <option value="Mendoza">
+                <option value="La Plata">
+                <option value="Mar del Plata">
+                <option value="Tucumán">
+                <option value="Salta">
+                <option value="Montevideo">
+                <option value="Santiago de Chile">
+                <option value="Lima">
+                <option value="Bogotá">
+                <option value="Ciudad de México">
+                <option value="Madrid">
+                <option value="Barcelona">
+                <option value="São Paulo">
+              </datalist>
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- Gustos -->
+        <fieldset>
+          <legend>Gustos Cinematográficos</legend>
+
+          <div class="campo">
+            <label>Géneros favoritos (podés elegir varios)</label>
+            <div class="grupo-opciones" role="group" aria-label="Géneros favoritos">
+              <label><input type="checkbox" name="intereses" value="drama" /> Drama</label>
+              <label><input type="checkbox" name="intereses" value="comedia" /> Comedia</label>
+              <label><input type="checkbox" name="intereses" value="thriller" /> Thriller</label>
+              <label><input type="checkbox" name="intereses" value="terror" /> Terror</label>
+              <label><input type="checkbox" name="intereses" value="ciencia-ficcion" /> Ciencia Ficción</label>
+              <label><input type="checkbox" name="intereses" value="accion" /> Acción</label>
+              <label><input type="checkbox" name="intereses" value="animacion" /> Animación</label>
+              <label><input type="checkbox" name="intereses" value="documental" /> Documental</label>
+              <label><input type="checkbox" name="intereses" value="romance" /> Romance</label>
+              <label><input type="checkbox" name="intereses" value="fantasia" /> Fantasía</label>
+            </div>
+          </div>
+
+          <div class="campo">
+            <label for="biografia">Biografía corta</label>
+            <textarea
+              id="biografia"
+              name="biografia"
+              maxlength="300"
+              placeholder="Contanos cuál es tu película favorita, tu director preferido, etc."
+              autocomplete="off"
+            ></textarea>
+            <span class="hint">Máximo 300 caracteres.</span>
+          </div>
+        </fieldset>
+
+        <button type="submit">Registrarme</button>
+
+      </form>
+    </section>
+
+    <!-- ══════════════════════════════════════
+         FORMULARIO DE CONTACTO
+    ══════════════════════════════════════════ -->
+    <section>
+      <h2>Contacto y Soporte</h2>
+
+      <!--
+        IMPORTANTE: reemplazá la URL del action con tu endpoint real de Formspree.
+        Ejemplo: action="https://formspree.io/f/xabc5678"
+      -->
+      <form id="form-contacto" action="https://formspree.io/f/mdavkdwd" method="POST" novalidate>
+
+        <div class="fila-2">
+          <div class="campo">
+            <label for="contacto-nombre">Nombre <span class="req">*</span></label>
+            <input
+              type="text"
+              id="contacto-nombre"
+              name="nombre"
+              required
+              minlength="2"
+              maxlength="80"
+              placeholder="Tu nombre"
+              autocomplete="name"
+            />
+          </div>
+
+          <div class="campo">
+            <label for="contacto-email">Email <span class="req">*</span></label>
+            <input
+              type="email"
+              id="contacto-email"
+              name="email"
+              required
+              placeholder="tu@correo.com"
+              autocomplete="email"
+            />
+          </div>
+        </div>
+
+        <div class="campo">
+          <label for="motivo">Motivo de contacto <span class="req">*</span></label>
+          <select id="motivo" name="motivo" required>
+            <option value="" disabled selected>Seleccioná un motivo</option>
+            <option value="problema-tecnico">Problema técnico</option>
+            <option value="recuperar-cuenta">Recuperar contraseña / cuenta</option>
+            <option value="reporte-contenido">Reportar contenido</option>
+            <option value="sugerencia">Sugerencia de mejora</option>
+            <option value="pelicula-faltante">Solicitar película faltante</option>
+            <option value="otro">Otro</option>
+          </select>
+        </div>
+
+        <div class="campo">
+          <label for="mensaje">Mensaje <span class="req">*</span></label>
+          <textarea
+            id="mensaje"
+            name="mensaje"
+            required
+            minlength="20"
+            maxlength="1000"
+            placeholder="Describí tu consulta..."
+            aria-describedby="hint-mensaje"
+          ></textarea>
+          <span class="hint" id="hint-mensaje">Mínimo 20 caracteres.</span>
+        </div>
+
+        <div class="campo-checkbox">
+          <input
+            type="checkbox"
+            id="terminos"
+            name="acepta_terminos"
+            value="si"
+            required
+            aria-required="true"
+          />
+          <label for="terminos">
+            Acepto los <a href="#">términos y condiciones</a> de Cines Labake. <span class="req">*</span>
+          </label>
+        </div>
+
+        <button type="submit">Enviar mensaje</button>
+
+      </form>
+    </section>
+
+  </main>
+
+  <footer>
+    Cines Labake &copy; 2025
+  </footer>
+
+  <script>
+    function setupForm(formId) {
+      const form = document.getElementById(formId);
+      if (!form) return;
+
+      form.querySelectorAll('input, select, textarea').forEach(el => {
+        el.addEventListener('invalid', () => {
+          el.setCustomValidity('');
+          if (el.validity.valueMissing)         el.setCustomValidity('Este campo es obligatorio.');
+          else if (el.validity.typeMismatch)    el.setCustomValidity('El formato no es válido.');
+          else if (el.validity.patternMismatch) el.setCustomValidity('Solo letras y números (5 a 12 caracteres).');
+          else if (el.validity.tooShort)        el.setCustomValidity('Mínimo ' + el.minLength + ' caracteres.');
+          else if (el.validity.rangeUnderflow)  el.setCustomValidity('El valor mínimo es ' + el.min + '.');
+          else if (el.validity.rangeOverflow)   el.setCustomValidity('El valor máximo es ' + el.max + '.');
+        });
+        el.addEventListener('input', () => el.setCustomValidity(''));
+        el.addEventListener('change', () => el.setCustomValidity(''));
+      });
+    }
+
+    setupForm('form-registro');
+    setupForm('form-contacto');
+  </script>
+
+</body>
+</html>
